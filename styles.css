@@ -1,0 +1,108 @@
+body {
+    font-family: 'Kanit', sans-serif;
+    background: linear-gradient(180deg, #0A0E27 0%, #000000 100%);
+    color: #EAEAF0;
+    margin: 0;
+    padding: 0;
+    height: 95.9vh;
+    }
+.section, .form {
+    background-color: #0F1025;
+    color: #FFD700;
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+    padding: 25px;
+    border-radius: 4px;
+    }
+.formrow, .formrow2 {
+    margin-bottom: 20px;
+    }
+.formrow2 div {
+    display: flex;
+    flex-direction: column;
+    }
+.formrow2 label {
+    margin-bottom: 8px;
+    font-weight: bold;
+    }
+.formrow2 input, .formrow2 select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    }
+.formrow2 .help {
+    margin-top: 5px;
+    font-size: 12px;
+    color: #666;
+    }
+.formrow div {
+    display: flex;
+    flex-direction: column;
+    }
+.formrow label {
+    margin-bottom: 8px;
+    font-weight: bold;
+    }
+.formrow input, .formrow select, .formrow textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    }
+.formrow .help {
+    margin-top: 5px;
+    font-size: 12px;
+    color: #666;
+    }
+.head {
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    }
+.head .dot {
+    width: 12px;
+    height: 12px;
+    background-color: #6e068d;
+    border-radius: 50%;
+    margin-right: 8px;
+    }
+.hr {
+    border-top: 1px solid #ccc;
+    margin: 20px 0;
+    }
+.page .section {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #0F1025;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+.btn {
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+.btn--primary {
+  background: linear-gradient(90deg, #2E003E, #D83F87);
+  color: #FFF;
+}
+.btn--primary:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+.btn--ghost {
+  background: transparent;
+  color: #C0C0C0;
+  border: 1px solid rgba(192,192,192,0.3);
+}
+.btn--ghost:hover {
+  border-color: #D4AF37;
+  color: #D4AF37;
+}
