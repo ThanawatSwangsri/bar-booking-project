@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สรุปการจอง | ใต้ถุนบาร์</title>
+  <style>
+    body {
+      background-color: #000;
+      color: #D4AF37;
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .summary {
+      background-color: #0A0E27;
+      border: 2px solid #D4AF37;
+      border-radius: 16px;
+      padding: 40px;
+      width: 380px;
+      box-shadow: 0 0 20px rgba(212,175,55,0.3);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-family: 'Playfair Display';
+    }
+    .detail {
+      color: #C0C0C0;
+      margin-bottom: 8px;
+    }
+    .highlight {
+      color: #D4AF37;
+      font-weight: bold;
+    }
+    button {
+      background-color: #D4AF37;
+      color: #000;
+      border: none;
+      padding: 10px 20px;
+      width: 100%;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+    button:hover { background-color: #FFD700; }
+  </style>
+</head>
+<body>
+  <div class="summary">
+    <h1>สรุปการจอง</h1>
+    <div class="detail">ชื่อผู้จอง: <span class="highlight" id="name"></span></div>
+    <div class="detail">วันที่จอง: <span class="highlight" id="date"></span></div>
+    <div class="detail">เวลา: <span class="highlight" id="time"></span></div>
+    <div class="detail">จำนวนคน: <span class="highlight" id="people"></span></div>
+    <div class="detail">แพ็กเกจ: <span class="highlight" id="package"></span></div>
+    <div class="detail">เบอร์โทร: <span class="highlight" id="phone"></span></div>
+    <div class="detail">หมายเหตุ: <span class="highlight" id="note"></span></div>
+    <button onclick="window.location.href='mainmenu.html'">กลับหน้าหลัก</button>
+  </div>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem('bookingData')) || {};
+    document.getElementById('name').textContent = data.name || '-';
+    document.getElementById('date').textContent = data.date || '-';
+    document.getElementById('time').textContent = data.time || '-';
+    document.getElementById('people').textContent = data.people || '-';
+    document.getElementById('package').textContent = data.package || '-';
+    document.getElementById('phone').textContent = data.phone || '-';
+    document.getElementById('note').textContent = data.note || '-';
+  </script>
+</body>
+</html>

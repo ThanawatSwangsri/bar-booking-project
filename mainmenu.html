@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LuxeBar — Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <header>
+    <nav>
+      <a href="search.html">ค้นหาโต๊ะ</a>
+      <a href="booking.html">จองโต๊ะ</a>
+      <a href="history.html">ประวัติการจอง</a>
+    </nav>
+  </header>
+  
+  
+  <style>
+    :root{
+      --black:#000000;
+      --gold:#D4AF37;
+      --navy:#0A0E27;
+      --silver:#C0C0C0;
+      --purple:#2E003E;
+      --pinkpurple:#D83F87;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color:var(--silver);
+      background: linear-gradient(180deg, var(--navy) 0%, var(--black) 70%);
+      -webkit-font-smoothing:antialiased;
+      padding:28px;
+      line-height:1.45;
+    }
+
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1200px;margin:0 auto}
+
+    /* Header */
+    header{display:flex;justify-content:space-between;align-items:center;padding:10px 0}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--pinkpurple));display:grid;place-items:center;font-weight:800;color:var(--gold);font-family:'Playfair Display';font-size:20px}
+    .brand h1{margin:0;font-family:'Playfair Display';color:var(--gold);font-size:20px}
+    nav{display:flex;gap:12px}
+    .nav-btn{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--silver);font-weight:600}
+    .nav-btn.primary{background:linear-gradient(90deg, rgba(212,175,55,0.12), rgba(216,63,135,0.06));border:1px solid rgba(212,175,55,0.18);color:var(--gold)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:center;padding:28px 0}
+    .hero-left{padding:24px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+    .logo-badge{display:inline-block;padding:6px 10px;border-radius:10px;background:linear-gradient(90deg,var(--gold),var(--pinkpurple));color:var(--black);font-weight:800}
+    .hero h2{margin:18px 0 10px 0;font-family:'Playfair Display';color:var(--gold);font-size:36px}
+    .hero p.lead{margin:0;color:var(--silver);opacity:0.95;font-size:15px}
+    .hero-ctas{margin-top:18px;display:flex;gap:12px}
+    .btn{padding:12px 16px;border-radius:12px;border:none;cursor:pointer;font-weight:700}
+    .btn.primary{background:linear-gradient(90deg,var(--gold),var(--pinkpurple));color:var(--black)}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--silver)}
+
+    .hero-right{padding:18px;border-radius:16px;background:linear-gradient(180deg, rgba(46,0,62,0.35), rgba(10,14,39,0.4));border:1px solid rgba(255,255,255,0.03)}
+    .stats{display:flex;flex-direction:column;gap:10px}
+    .stat{display:flex;justify-content:space-between;align-items:center}
+    .stat strong{color:var(--gold)}
+
+    /* Sections */
+    section{margin-top:28px}
+    .section-title{display:flex;justify-content:space-between;align-items:end}
+    .section-title h3{margin:0;color:var(--pinkpurple);font-family:'Playfair Display';font-size:20px}
+    .section-title a{font-size:13px;color:var(--silver);opacity:0.9}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:14px}
+
+    .card{background:rgba(255,255,255,0.02);border-radius:14px;padding:16px;border:1px solid rgba(255,255,255,0.03)}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+    .card h4{margin:10px 0 6px 0;color:var(--gold);font-size:16px}
+    .card p{margin:0;color:rgba(192,192,192,0.9);font-size:14px}
+    .price{color:var(--gold);font-weight:800}
+
+    /* Packages */
+    .packages{display:flex;gap:12px}
+    .pkg{flex:1;padding:14px;border-radius:12px;background:linear-gradient(90deg, rgba(212,175,55,0.04), rgba(216,63,135,0.02));border:1px solid rgba(255,255,255,0.03)}
+    .pkg h5{margin:0;color:var(--navy);font-weight:800}
+    .pkg small{display:block;margin-top:6px;color:var(--silver);opacity:0.9}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .gallery img{width:100%;height:180px;object-fit:cover;border-radius:10px;filter:contrast(.95) saturate(.9)}
+
+    /* Contact */
+    .contact{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+    .contact .left{flex:1}
+    .contact .right{display:flex;gap:10px}
+
+    footer{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.03);display:flex;justify-content:space-between;align-items:center}
+    footer small{color:rgba(192,192,192,0.85)}
+
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .hero h2{font-size:28px}
+      .hero-right{order:2}
+      .hero-left{order:1}
+      .packages{flex-direction:column}
+      .gallery{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">TB</div>
+        <h1>ใต้ถุนบาร์</h1>
+      </div>
+      <nav>
+        <a class="nav-btn" href="#menu">เมนู</a>
+        <a class="nav-btn" href="#packages">แพ็กเกจ</a>
+        <a class="nav-btn" href="#gallery">Gallery</a>
+      </nav>
+    </header>
+
+    
+    <div class="hero">
+      <div class="hero-left">
+        <span class="logo-badge">Exclusive</span>
+        <h2>บาร์ชิลล์สุดเท่ใต้เงาไม้เก่า ค็อกเทลคลาสสิกและเครื่องดื่มคัดสรร บรรยากาศอบอุ่นเหมาะทั้งนั่งพักผ่อนและสนุกกับเพื่อน ๆ</h2>
+        <p class="lead">ใต้ถุนบาร์ คือสถานที่สำหรับผู้ใหญ่ที่มองหาค่ำคืนพิเศษ บาร์คัดสรรเครื่องดื่มพรีเมียม ห้องส่วนตัว และการบริการระดับสูง</p>
+        <div class="hero-ctas">
+          <button class="btn primary" onclick="scrollToSection('menu')">ดูเมนู</button>
+          <button class="btn ghost" onclick="scrollToSection('packages')">ดูแพ็กเกจ</button>
+        </div>
+      </div>
+
+      <aside class="hero-right">
+        <div class="stats">
+          <div class="stat"><span>เวลาเปิด</span><strong>18:00 — 02:00</strong></div>
+          <div class="stat"><span>จองล่วงหน้า</span><strong>แนะนำ 2 ชม.</strong></div>
+          <div class="stat"><span>รองรับ</span><strong>ห้องส่วนตัว / โต๊ะบาร์</strong></div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- MENU PREVIEW -->
+    <section id="menu">
+      <div class="section-title">
+        <h3>Signature Menu</h3>
+        <a href="#">ดูเมนูทั้งหมด →</a>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <img src="วิสกี้.jpg" alt="cocktail">
+          <h4>Midnight Velvet <span class="price">฿420</span></h4>
+          <p>วิสกี้พรีเมียมผสมซินนามอนและเบอร์รี่ ให้รสชาติเข้มข้นละมุน</p>
+        </div>
+
+        <div class="card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-DTTFyJ05vD_eeTVV0HR1dYRhc_Jlq1m6sw&s" alt="cocktail">
+          <h4>Gilded Old Fashioned <span class="price">฿480</span></h4>
+          <p>Old Fashioned ปรุงพิเศษ เสิร์ฟพร้อมทองคำเปลว เพื่อค่ำคืนสุดพิเศษ</p>
+        </div>
+
+        <div class="card">
+          <img src="https://www.thestreetratchada.com/upload/contents/1659066388selection-three-kinds-gin-tonic-with-blackberries-with-orange-with-lime-mint-leaves-glasses-rustic-wooden-background.jpg" alt="cocktail">
+          <h4>Velvet Bloom <span class="price">฿390</span></h4>
+          <p>ค็อกเทลกลิ่นดอกไม้ผสมผลไม้สด หวานละมุน เหมาะกับค่ำคืนพิเศษ</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section id="packages">
+      <div class="section-title">
+        <h3>Table Packages</h3>
+        <a href="#">ดูรายละเอียดแพ็กเกจ →</a>
+      </div>
+
+      <div class="packages" style="margin-top:14px">
+        <div class="pkg card">
+          <h5>Bronze</h5>
+          <small>สำหรับ 4 ท่าน • เริ่มต้น ฿2,800</small>
+        </div>
+        <div class="pkg card">
+          <h5>Gold</h5>
+          <small>สำหรับ 6 ท่าน • เครื่องดื่มพรีเมียม 3 ขวด • ฿5,200</small>
+        </div>
+        <div class="pkg card">
+          <h5>Luxe</h5>
+          <small>ห้องส่วนตัวสำหรับ 10 ท่าน • เซอร์วิสพิเศษ • ปรับแต่งได้</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+      <div class="section-title">
+        <h3>Gallery</h3>
+        <a href="#">ดูทั้งหมด →</a>
+      </div>
+      <div class="gallery" style="margin-top:12px">
+        <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=7c6d3b2a" alt="interior">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=8b3f4e2c" alt="drinks">
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="margin-top:18px">
+      <div class="contact">
+        <div class="left">
+          <strong>ติดต่อเรา</strong>
+          <div style="margin-top:6px;color:var(--silver);">ที่อยู่: RMUTT • เปิด 18:00 — 02:00</div>
+        </div>
+        <div class="right">
+          <a class="nav-btn" href="tel:0812345678">โทร: 012-345-6789</a>
+          <a class="nav-btn" href="#">LINE : ใต้ถุนบาร์</a>
+        </div>
+      </div>
+    </section>
+
+  <script>
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth'});
+      else window.scrollTo({top:0,behavior:'smooth'});
+    }
+  </script>
+</body>
+</html>

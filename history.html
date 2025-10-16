@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ประวัติการจองโต๊ะ — ใต้ถุนบาร์</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold:#D4AF37;
+      --navy:#0A0E27;
+      --silver:#C0C0C0;
+      --purple:#2E003E;
+      --pinkpurple:#D83F87;
+    }
+    body {
+      margin:0;
+      font-family:'Montserrat',sans-serif;
+      background:linear-gradient(180deg,var(--purple),var(--navy));
+      color:var(--silver);
+      padding:28px;
+    }
+    header {
+      display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;
+    }
+    .brand {display:flex;align-items:center;gap:10px;}
+    .logo {width:50px;height:50px;border-radius:10px;background:linear-gradient(135deg,var(--pinkpurple),var(--gold));display:grid;place-items:center;font-weight:800;color:#000;font-family:'Playfair Display';}
+    h1 {color:var(--gold);font-family:'Playfair Display';margin:0}
+    nav a {color:var(--silver);margin-left:14px;text-decoration:none;font-weight:600}
+    h2 {color:var(--pinkpurple);font-family:'Playfair Display';font-size:26px;margin-top:10px}
+    .history-list {display:grid;gap:16px;margin-top:20px;}
+    .card {
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      padding:16px;
+      border-radius:14px;
+    }
+    .card h4 {margin:0;color:var(--gold)}
+    footer {margin-top:30px;text-align:center;border-top:1px solid rgba(255,255,255,0.1);padding-top:10px;color:var(--silver);opacity:0.8}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">TB</div>
+      <h1>ใต้ถุนบาร์</h1>
+    </div>
+    <nav>
+      <a href="mainmenu.html">หน้าแรก</a>
+      <a href="search.html">ค้นหาโต๊ะ</a>
+      <a href="booking.html">จองโต๊ะ</a>
+    </nav>
+  </header>
+
+  <h2>ประวัติการจองของฉัน</h2>
+  <div id="history" class="history-list"></div>
+
+  <footer>ใต้ถุนบาร์ 2025 — ประวัติการจอง</footer>
+
+  <script>
+    const historyContainer = document.getElementById('history');
+  const bookings = JSON.parse(localStorage.getItem('bookingHistory')) || [];
+
+  if (bookings.length === 0) {
+    historyContainer.innerHTML = '<p>ยังไม่มีประวัติการจอง</p>';
+  } else {
+    bookings.reverse().forEach(b => {
+      const div = document.createElement('div');
+      div.className = 'card';
+      div.innerHTML = `
+        <h4>โต๊ะ ${b.table || '-'}</h4>
+        <p>วันที่: ${b.date}</p>
+        <p>เวลา: ${b.time}</p>
+        <p>จำนวนคน: ${b.people} คน</p>
+        <p>ชื่อผู้จอง: ${b.name || '-'}</p>
+        <p>เบอร์โทร: ${b.phone || '-'}</p>
+        <p>แพ็กเกจ: ${b.package || '-'}</p>
+        <p>หมายเหตุ: ${b.note || '-'}</p>
+        <p>สถานะ: <span style="color:lightgreen;">จองแล้ว</span></p>
+      `;
+      historyContainer.appendChild(div);
+    });
+  }
+  </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LuxeBar — ค้นหาโต๊ะ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root{
+      --black:#000000;
+      --gold:#D4AF37;
+      --navy:#0A0E27;
+      --silver:#C0C0C0;
+      --purple:#2E003E;
+      --pinkpurple:#D83F87;
+    }
+    body{
+      margin:0;
+      font-family:'Montserrat',sans-serif;
+      background:linear-gradient(180deg,var(--purple),var(--navy));
+      color:var(--silver);
+      padding:28px;
+    }
+    .container{max-width:900px;margin:0 auto}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+    .brand{display:flex;align-items:center;gap:10px}
+    .logo{width:50px;height:50px;border-radius:10px;background:linear-gradient(135deg,var(--pinkpurple),var(--gold));display:grid;place-items:center;font-weight:800;color:var(--black);font-family:'Playfair Display';}
+    h1{font-family:'Playfair Display';color:var(--gold);font-size:22px;margin:0}
+    nav a{color:var(--silver);margin-left:14px;text-decoration:none;font-weight:600}
+    h2{color:var(--pinkpurple);font-family:'Playfair Display';font-size:26px;margin-top:10px;text-align:center}
+    .search-box{
+      background:rgba(255,255,255,0.03);
+      padding:20px;border-radius:16px;
+      border:1px solid rgba(255,255,255,0.05);
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:12px;align-items:end
+    }
+    input,select{
+      width:100%;padding:10px;border-radius:8px;
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.1);
+      color:var(--silver)
+    }
+    button{
+      padding:12px 18px;border:none;border-radius:12px;
+      background:linear-gradient(90deg,var(--gold),var(--pinkpurple));
+      color:var(--black);font-weight:700;cursor:pointer;width:100%
+    }
+    .results{
+      margin-top:24px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:16px
+    }
+    .table-card{
+      background:rgba(255,255,255,0.03);
+      border:1px solid rgba(255,255,255,0.05);
+      padding:16px;border-radius:14px;
+      text-align:center;
+      transition:transform 0.2s;
+    }
+    .table-card:hover{transform:translateY(-4px)}
+    .table-card h3{margin:0;color:var(--gold)}
+    .table-card p{margin:6px 0 10px 0}
+    .status{margin-top:6px;font-weight:600}
+    .available{color:#4fff91}
+    .unavailable{color:#ff6060}
+    footer{margin-top:30px;text-align:center;border-top:1px solid rgba(255,255,255,0.1);padding-top:10px;color:var(--silver);opacity:0.8}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">TB</div>
+        <h1>ใต้ถุนบาร์</h1>
+      </div>
+      <nav>
+        <a href="mainmenu.html">หน้าแรก</a>
+        <a href="booking.html">จองโต๊ะ</a>
+      </nav>
+    </header>
+
+    <h2>ค้นหาโต๊ะว่าง</h2>
+    <div class="search-box">
+      <input type="date" id="date">
+      <input type="time" id="time">
+      <select id="people">
+        <option value="">จำนวนคน</option>
+        <option>2</option>
+        <option>4</option>
+        <option>6</option>
+        <option>10</option>
+      </select>
+      <button onclick="searchTable()">ค้นหาโต๊ะ</button>
+    </div>
+
+    <div id="results" class="results"></div>
+
+    <footer>ใต้ถุนบาร์ 2025 — ค้นหาโต๊ะว่าง</footer>
+  </div>
+
+  <script>
+    function searchTable(){
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+      const people = document.getElementById('people').value;
+
+      if(!date || !time || !people){
+        alert('⚠️ กรุณากรอกข้อมูลให้ครบก่อนค้นหาโต๊ะ');
+        return;
+      }
+
+      const tables = [
+        { id:1, name:"โต๊ะริมหน้าต่าง", seats:2, available:true },
+        { id:2, name:"โต๊ะกลางร้าน", seats:4, available:true },
+        { id:3, name:"โซนชั้นลอย", seats:6, available:false },
+        { id:4, name:"ห้อง VIP", seats:10, available:true }
+      ];
+
+      const filtered = tables.filter(t => t.seats >= people);
+      const results = document.getElementById('results');
+      results.innerHTML = '';
+
+      filtered.forEach(t => {
+        const div = document.createElement('div');
+        div.className = 'table-card';
+        div.innerHTML = `
+          <h3>${t.name}</h3>
+          <p>สำหรับ ${t.seats} ท่าน</p>
+          <div class="status ${t.available ? 'available' : 'unavailable'}">
+            ${t.available ? 'ว่าง' : 'ไม่ว่าง'}
+          </div>
+          ${t.available ? `<button onclick="bookTable('${t.name}', ${t.seats}, '${date}', '${time}')">จองเลย</button>` : ''}
+        `;
+        results.appendChild(div);
+      });
+
+      if(filtered.length === 0){
+        results.innerHTML = "<p style='text-align:center;color:#999;'>ไม่พบโต๊ะที่เหมาะสม</p>";
+      }
+    }
+
+    function bookTable(name, seats, date, time){
+      const booking = { name, seats, date, time };
+      localStorage.setItem('selectedTable', JSON.stringify(booking));
+      alert(`✅ เลือก "${name}" สำเร็จ! ไปหน้าจองต่อได้เลย`);
+      window.location.href = 'booking.html';
+    }
+  </script>
+</body>
+</html>
